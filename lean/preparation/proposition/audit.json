@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each factorial is at least one, so both substituted arguments are at least two and give a positive denominator.",
+      "clause": "abundancy-definition",
+      "conclusion": "The local real-valued function returns the abundancy index of each of the two positive integers compared in the source conjecture.",
+      "definitions": "The finite divisor sum counts each positive divisor of a positive input once. Casting the sum and input gives the real divisor-sum ratio defined by the paper.",
+      "dependencies": "The definition uses Mathlib’s natural divisor finset, finite summation, casts and real division. The source definitions are on pages one and two.",
+      "hypotheses": "The input of the source ratio is positive. Each of the two substitutions is a factorial plus one and satisfies positivity.",
+      "nonvacuity": "For the arguments seven and twenty-five the divisor sums are eight and thirty-one. Their ratios give the rise documented in the source.",
+      "quantifiers": "The local definition takes a natural input and is evaluated at both factorial plus one arguments for each existential witness.",
+      "scope_and_credit": "This is the divisor-sum abundancy index used by Joshua Zelinsky for the sequence on page sixteen. Page three separately defines the Euler product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the lower bound to be zero gives a positive witness, and each larger natural bound also forces positivity by the strict inequality.",
+      "clause": "arbitrarily-large-index",
+      "conclusion": "The same index must satisfy both the strict bound and the strict increase, so the target asserts an unbounded set of successful indices.",
+      "definitions": "Arbitrarily large indices are expressed by unboundedness above natural bounds. An unbounded set of positive integers is infinite, and every bounded set of positive integers is finite.",
+      "dependencies": "The translation uses the ordinary ordering of natural numbers and the positive index domain specified by the increase-set definition on page seventeen.",
+      "hypotheses": "The successful index must exceed the prescribed threshold. In the Lean target this condition is a conjunct on the existential witness.",
+      "nonvacuity": "The index three witnesses the property for bounds zero through two. The quantified claim requires a further index strictly beyond any bound of three or larger.",
+      "quantifiers": "The universal natural bound precedes the existential natural witness. The witness can depend on the bound and must be chosen for each one.",
+      "scope_and_credit": "The quantifier order expresses Joshua Zelinsky’s wording in Conjecture Thirty-Two. The later composite-input question has an additional condition on the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first positive index the compared inputs are two and three. Their indices are three halves and four thirds, which exclude this index as a witness.",
+      "clause": "strict-adjacent-increase",
+      "conclusion": "Strict less-than compares the abundancy of the current factorial plus one on the left with the abundancy of the successor factorial plus one on the right.",
+      "definitions": "The sequence on page sixteen applies the abundancy index to the factorial plus one. Applying it at the successor puts the succession inside the factorial.",
+      "dependencies": "The comparison uses factorial on the naturals and strict order on the reals. The convergence result in the same paper supplies the setting for the comparison.",
+      "hypotheses": "The chosen witness lies strictly above the bound. The ratio is defined on both arguments because each factorial plus one is positive.",
+      "nonvacuity": "The increase is strict at index three, where eight sevenths is less than thirty-one twenty-fifths. The original question asks for such rises arbitrarily far along the sequence.",
+      "quantifiers": "Both terms are evaluated using the witness chosen for the current bound. The right-hand term uses the successor of that same witness.",
+      "scope_and_credit": "Joshua Zelinsky’s Conjecture Thirty-Two asserts these adjacent strict rises. His Conjecture Thirty-Six concerns the limit of a distinct-prime product on factorial powers plus one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b3626e7b70e2294d77afb6fab20da201b912772d665c49964439608065e7cf8",
+  "repository": "lean4human/L4H-20261212-014810-6980-ZelinskyConjecture32FactorialPlusOneAbundancyIncreases",
+  "reviewer_operation": "site-review-QncGLewqGciBu0hzlrz8rU3CDAARz1TeBo-WGdjz_8g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published paper defines the divisor sum on page one and the abundancy index on page two. Page sixteen fixes the factorial plus one sequence and states the complete strict adjacent increase conjecture at arbitrarily large indices. Page seventeen confirms the positive integer index domain when defining the increase set. The frozen obligation captures that set being unbounded, with positive inputs and the exact comparison from the source.",
+  "source_digest": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609",
+  "target_id": "proposition"
+}

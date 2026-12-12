@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors. Its abundancy index is $h(m)=\\frac{\\sigma(m)}{m}$.",
+      "id": "abundancy-definition",
+      "lean_fragment": "let h (m : ℕ) : ℝ :=\n    ((m.divisors.sum (fun d => d) : ℕ) : ℝ) / (m : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $N$, there is a positive integer $n>N$",
+      "id": "arbitrarily-large-index",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ,\n    N < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$h(n!+1)<h((n+1)!+1).$$",
+      "id": "strict-adjacent-increase",
+      "lean_fragment": "h (n.factorial + 1) < h ((n + 1).factorial + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6caa09f5537aab189a9165e1bd2c57d00f074ed7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the abundancy index by dividing the sum of all positive divisors by the input. It asks for a strict increase after every natural number bound.",
+      "credit": "Joshua Zelinsky posed Conjecture Thirty-Two, exhibited a strict increase from the third to the fourth term, and established convergence in Theorem Twenty-Nine of the same paper.",
+      "motivation": "The abundancy indices of factorials plus one converge to one. Zelinsky asked whether rises between consecutive terms still occur arbitrarily far along the sequence.",
+      "statement": "For every nonnegative integer $N$, there is a positive integer $n>N$ such that $$h(n!+1)<h((n+1)!+1).$$",
+      "title": "Zelinsky’s Conjecture 32 on strict increases in the abundancy index of factorials plus one"
+    },
+    "zh": {
+      "contribution": "形式化目标把丰度指数写为所有正因数之和除以该整数，并要求对任意自然数下界，都能在该下界之后找到一次相邻项的严格上升。",
+      "credit": "约书亚·泽林斯基在论文中提出猜想三十二，给出了从第三项到第四项的一次严格上升，并在同篇论文的定理二十九中证明了该序列趋于一。",
+      "motivation": "阶乘加一的丰度指数趋于一。泽林斯基追问这条序列中相邻项的严格上升是否会出现在任意大的指标处。",
+      "statement": "对每个非负整数 $N$，都存在正整数 $n>N$，使得 $$h(n!+1)<h((n+1)!+1).$$",
+      "title": "阶乘加一的丰度指数无穷多次严格上升（泽林斯基猜想三十二）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014810-6980-ZelinskyConjecture32FactorialPlusOneAbundancyIncreases",
+  "review_scope": {
+    "boundary_cases": "The bound zero admits exactly the positive indices. Both factorial plus one arguments are at least two, so division uses positive denominators.",
+    "correspondence": {
+      "conclusion": "The abundancy index of the factorial of the chosen index plus one is strictly less than the abundancy index of the factorial of its successor plus one.",
+      "correspondence": "Expanding the sequence in the paper yields the exact ordered arguments of Lean’s strict comparison. The universal bound and dependent existential index express unboundedness.",
+      "definitions": "Page one defines the divisor sum, page two defines the abundancy index, and page sixteen applies that index to the factorial plus one. The Lean local function divides the positive-divisor sum by the input in the reals.",
+      "hypotheses": "The lower bound is an arbitrary nonnegative integer. The chosen index is strictly above it, and this condition enforces positivity of the index.",
+      "reviewer": "site-review-QncGLewqGciBu0hzlrz8rU3CDAARz1TeBo-WGdjz_8g",
+      "scope": "This obligation covers the full numbered conjecture. The later question with a composite first input and the natural-density question have their own statements in the paper.",
+      "source_statement": "Joshua Zelinsky’s Conjecture Thirty-Two in Section Three on page sixteen asks for arbitrarily large indices at which the sequence rises strictly to the successor term."
+    },
+    "dependencies": "The frozen statement imports Mathlib for natural factorials, positive divisors and ordered real arithmetic. Theorem Twenty-Nine supplies the convergence result that motivates the question.",
+    "domains": "Lean uses natural numbers for the bound, witness, factorial arguments and divisor sums. Both numerator and denominator are cast to the reals for the ratio and its comparison.",
+    "nonvacuity": "The paper exhibits a strict increase from the third to the fourth term. This gives a witness for bounds below three, with further witnesses required beyond every larger bound.",
+    "preparer": "site-publication-6caa09f5537aab189a9165e1bd2c57d00f074ed7",
+    "reviewer": "site-review-QncGLewqGciBu0hzlrz8rU3CDAARz1TeBo-WGdjz_8g",
+    "source_sha256": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609",
+    "target_digest": "a1e2c48700ce5bf62186a55cb1682ccb3d031ef44ef4009afe71079e7b7da426"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Three, Conjecture Thirty-Two on page sixteen. The sequence is defined immediately before the conjecture, and the abundancy index is defined on page two.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the conjecture, gave an example of a strict increase, and proved convergence of the sequence to one in Theorem Twenty-Nine.",
+    "revision": "6caa09f5537aab189a9165e1bd2c57d00f074ed7",
+    "sha256": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609"
+  },
+  "source_digest": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609",
+  "sources": {
+    "README.md": {
+      "sha256": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let h (m : ℕ) : ℝ :=\n    ((m.divisors.sum (fun d => d) : ℕ) : ℝ) / (m : ℝ)\n  ∀ N : ℕ, ∃ n : ℕ,\n    N < n ∧ h (n.factorial + 1) < h ((n + 1).factorial + 1)\n",
+    "state": "preparing",
+    "target_digest": "a1e2c48700ce5bf62186a55cb1682ccb3d031ef44ef4009afe71079e7b7da426"
+  },
+  "target_id": "proposition"
+}

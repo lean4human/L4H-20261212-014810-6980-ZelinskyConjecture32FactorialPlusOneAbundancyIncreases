@@ -24,6 +24,30 @@
           "value": "已知这一丰度指数序列趋于一。猜想追问序列中相邻项的严格上升是否会出现在任意大的指标处。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound zero admits exactly the positive indices. Both factorial plus one arguments are at least two, so division uses positive denominators.",
+        "correspondence": {
+          "conclusion": "The abundancy index of the factorial of the chosen index plus one is strictly less than the abundancy index of the factorial of its successor plus one.",
+          "correspondence": "Expanding the sequence in the paper yields the exact ordered arguments of Lean’s strict comparison. The universal bound and dependent existential index express unboundedness.",
+          "definitions": "Page one defines the divisor sum, page two defines the abundancy index, and page sixteen applies that index to the factorial plus one. The Lean local function divides the positive-divisor sum by the input in the reals.",
+          "hypotheses": "The lower bound is an arbitrary nonnegative integer. The chosen index is strictly above it, and this condition enforces positivity of the index.",
+          "reviewer": "site-review-QncGLewqGciBu0hzlrz8rU3CDAARz1TeBo-WGdjz_8g",
+          "scope": "This obligation covers the full numbered conjecture. The later question with a composite first input and the natural-density question have their own statements in the paper.",
+          "source_statement": "Joshua Zelinsky’s Conjecture Thirty-Two in Section Three on page sixteen asks for arbitrarily large indices at which the sequence rises strictly to the successor term."
+        },
+        "dependencies": "The frozen statement imports Mathlib for natural factorials, positive divisors and ordered real arithmetic. Theorem Twenty-Nine supplies the convergence result that motivates the question.",
+        "domains": "Lean uses natural numbers for the bound, witness, factorial arguments and divisor sums. Both numerator and denominator are cast to the reals for the ratio and its comparison.",
+        "evidence": {
+          "audit_sha256": "87a9977155e11827216883a0b7cdd26670106630ff5a17e9091b8eb05c6b3adb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b3626e7b70e2294d77afb6fab20da201b912772d665c49964439608065e7cf8"
+        },
+        "nonvacuity": "The paper exhibits a strict increase from the third to the fourth term. This gives a witness for bounds below three, with further witnesses required beyond every larger bound.",
+        "preparer": "site-publication-6caa09f5537aab189a9165e1bd2c57d00f074ed7",
+        "reviewer": "site-review-QncGLewqGciBu0hzlrz8rU3CDAARz1TeBo-WGdjz_8g",
+        "source_sha256": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609",
+        "target_digest": "a1e2c48700ce5bf62186a55cb1682ccb3d031ef44ef4009afe71079e7b7da426"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "6caa09f5537aab189a9165e1bd2c57d00f074ed7",
         "sha256": "8648164d2abb22cedf1a994b942abecadfe802ed92afda718713f36064a2d609"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1e2c48700ce5bf62186a55cb1682ccb3d031ef44ef4009afe71079e7b7da426"
     }
   }
